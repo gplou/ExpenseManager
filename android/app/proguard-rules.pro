@@ -1,83 +1,38 @@
-# Flutter
--keep class io.flutter.app.** { *; }
--keep class io.flutter.plugin.** { *; }
--keep class io.flutter.util.** { *; }
--keep class io.flutter.view.** { *; }
--keep class io.flutter.** { *; }
--keep class io.flutter.plugins.** { *; }
+# App-specific R8 rules.
+#
+# Do NOT add blanket `-keep class <lib>.** { *; }` rules here. Every library we
+# ship (Flutter embedding + plugins, Play Services/Ads/Auth/Billing, ML Kit,
+# RevenueCat, Sentry, PostHog, SQLCipher, Gson, AndroidX, coroutines) bundles
+# its own consumer rules, which R8 picks up automatically. Blanket keeps stop
+# R8 from shrinking/optimizing/obfuscating those libraries: a single
+# `-keep class com.google.android.gms.** { *; }` pinned ~13k classes and put
+# the app at 18% DEX optimization in Play Console (threshold 25%, build 59).
+# Check build/app/outputs/mapping/release/seeds.txt after touching this file.
 
-# Supabase / GoTrue / PostgREST
--keep class io.supabase.** { *; }
--dontwarn io.supabase.**
-
-# Google Sign-In
--keep class com.google.android.gms.** { *; }
--dontwarn com.google.android.gms.**
-
-# In-App Billing
--keep class com.android.vending.billing.** { *; }
-
-# RevenueCat
--keep class com.revenuecat.purchases.** { *; }
--dontwarn com.revenuecat.purchases.**
-
-# Google Play Core (deferred components referenced by Flutter engine)
--dontwarn com.google.android.play.core.**
-
-# Keep annotations
--keepattributes *Annotation*
+# Readable stack traces in Sentry (retraced via mapping.txt).
 -keepattributes SourceFile,LineNumberTable
--keepattributes Signature
--keepattributes Exceptions
+-renamesourcefileattribute SourceFile
+-keepattributes *Annotation*,Signature,Exceptions,InnerClasses
 
-# Gson / JSON serialization (if used by plugins)
--keep class com.google.gson.** { *; }
--keepclassmembers class * {
-    @com.google.gson.annotations.SerializedName <fields>;
-}
-
-# OkHttp (used by some plugins)
--dontwarn okhttp3.**
--dontwarn okio.**
-
-# Kotlin
--keep class kotlin.** { *; }
--dontwarn kotlin.**
-
-# Stripe (flutter_stripe)
--keep class com.stripe.android.** { *; }
--dontwarn com.stripe.android.**
--keep class com.reactnativestripesdk.** { *; }
--dontwarn com.reactnativestripesdk.**
-
-# Kotlin Coroutines
--keepnames class kotlinx.coroutines.internal.MainDispatcherFactory {}
--keepnames class kotlinx.coroutines.CoroutineExceptionHandler {}
--keepclassmembernames class kotlinx.** {
-    volatile <fields>;
-}
--dontwarn kotlinx.coroutines.**
-
-# Kotlinx Serialization
--keepattributes *Annotation*, InnerClasses
--dontnote kotlinx.serialization.AnnotationsKt
--keepclassmembers class kotlinx.serialization.json.** {
-    *** Companion;
-}
--keepclasseswithmembers class kotlinx.serialization.** {
-    kotlinx.serialization.KSerializer serializer(...);
-}
-
-# Ktor (used by Supabase)
--keep class io.ktor.** { *; }
--dontwarn io.ktor.**
-
-# home_widget
+# home_widget resolves the widget provider by class name from Dart.
 -keep class es.antonborri.home_widget.** { *; }
 -dontwarn es.antonborri.home_widget.**
 
-# Suppress R8 warnings for missing Play Store classes
+# ML Kit (text recognition) instantiates its registrars by reflection through
+# firebase-components' ComponentDiscovery. firebase-components ships
+# `-keep class * implements ComponentRegistrar` with no member spec, and R8
+# full mode doesn't keep the implicit no-arg constructor for that, so
+# discovery fails with NoSuchMethodException: ...Registrar.<init> [].
+-keep class * implements com.google.firebase.components.ComponentRegistrar {
+    <init>();
+}
+
+# Classes referenced by libraries but absent at runtime.
+-dontwarn com.google.android.play.core.**
 -dontwarn com.google.android.play.**
+-dontwarn okhttp3.**
+-dontwarn okio.**
+-dontwarn kotlinx.coroutines.**
 
 # Apache Tika (transitive dep) references desktop-only JAXP APIs not present on Android
 -dontwarn javax.xml.stream.**
