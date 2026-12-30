@@ -312,7 +312,7 @@
   "@tutorialFinish": {},
   "tutorialAddTitle": "Ajouter des transactions",
   "@tutorialAddTitle": {},
-  "tutorialAddBody": "Appuyez sur le bouton + pour ouvrir le formulaire. Vous pouvez ensuite enregistrer la transaction manuellement, la dicter à la voix 🎤 ou photographier un reçu 📷 — l'IA s'occupe du reste.",
+  "tutorialAddBody": "Appuyez sur le bouton + pour ouvrir le formulaire. Vous pouvez ensuite enregistrer la transaction manuellement, la dicter à la voix 🎤 ou photographier un reçu 📷 — l'application s'occupe du reste.",
   "@tutorialAddBody": {},
   "tutorialVoiceStepTitle": "🎤 Ajouter par la voix",
   "@tutorialVoiceStepTitle": {},
@@ -503,5 +503,22 @@
     "placeholders": { "amount": { "type": "String" } }
   },
   "nothingScheduled": "Rien de prévu",
-  "@nothingScheduled": {}
+  "@nothingScheduled": {},
+  "rateApp": "Noter l'application",
+  "rateAppSubtitle": "Votre avis sur Google Play nous aide beaucoup",
+  "shareApp": "Partager l'application",
+  "shareAppSubject": "ExpenseManager AI",
+  "shareAppMessage": "Je suis mes dépenses avec ExpenseManager AI : chaque dépense notée en quelques secondes, même à la voix ou avec une photo du ticket. Essayez-la : {url}",
+  "@shareAppMessage": {
+    "placeholders": { "url": { "type": "String" } }
+  },
+  "sendFeedback": "Envoyer un commentaire",
+  "sendFeedbackSubtitle": "Signalez un bug ou dites-nous ce que vous amélioreriez",
+  "feedbackEmailSubject": "Commentaires sur ExpenseManager AI",
+  "feedbackNoEmailApp": "Aucune application de messagerie. Nous avons copié l'adresse : {email}",
+  "@feedbackNoEmailApp": {
+    "placeholders": { "email": { "type": "String" } }
+  },
+  "storeOpenError": "Impossible d'ouvrir Google Play",
+  "viewTutorial": "Voir le tutoriel"
 }

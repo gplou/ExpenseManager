@@ -312,7 +312,7 @@
   "@tutorialFinish": {},
   "tutorialAddTitle": "Transaktionen hinzufügen",
   "@tutorialAddTitle": {},
-  "tutorialAddBody": "Tippen Sie auf die +-Schaltfläche, um das Formular zu öffnen. Dort können Sie die Transaktion manuell erfassen, per Sprache 🎤 diktieren oder einen Beleg fotografieren 📷 — die KI ergänzt den Rest.",
+  "tutorialAddBody": "Tippen Sie auf die +-Schaltfläche, um das Formular zu öffnen. Dort können Sie die Transaktion manuell erfassen, per Sprache 🎤 diktieren oder einen Beleg fotografieren 📷 — die App ergänzt den Rest für Sie.",
   "@tutorialAddBody": {},
   "tutorialVoiceStepTitle": "🎤 Per Sprache hinzufügen",
   "@tutorialVoiceStepTitle": {},
@@ -503,5 +503,22 @@
     "placeholders": { "amount": { "type": "String" } }
   },
   "nothingScheduled": "Nichts geplant",
-  "@nothingScheduled": {}
+  "@nothingScheduled": {},
+  "rateApp": "App bewerten",
+  "rateAppSubtitle": "Deine Bewertung bei Google Play hilft uns sehr",
+  "shareApp": "App teilen",
+  "shareAppSubject": "ExpenseManager AI",
+  "shareAppMessage": "Ich verwalte meine Ausgaben mit ExpenseManager AI: jede Ausgabe in Sekunden erfasst, auch per Sprache oder mit einem Foto des Belegs. Probier es aus: {url}",
+  "@shareAppMessage": {
+    "placeholders": { "url": { "type": "String" } }
+  },
+  "sendFeedback": "Feedback senden",
+  "sendFeedbackSubtitle": "Melde Fehler oder sag uns, was wir verbessern können",
+  "feedbackEmailSubject": "Feedback zu ExpenseManager AI",
+  "feedbackNoEmailApp": "Keine E-Mail-App gefunden. Wir haben die Adresse kopiert: {email}",
+  "@feedbackNoEmailApp": {
+    "placeholders": { "email": { "type": "String" } }
+  },
+  "storeOpenError": "Google Play konnte nicht geöffnet werden",
+  "viewTutorial": "Tutorial ansehen"
 }

@@ -91,6 +91,8 @@ dependencies:
   gap: ^3.0.1
   flutter_native_splash: ^2.4.1
   sqflite_sqlcipher: ^3.4.0
+  in_app_review: ^2.0.12
+  url_launcher: ^6.3.3
 
 dev_dependencies:
   flutter_test:

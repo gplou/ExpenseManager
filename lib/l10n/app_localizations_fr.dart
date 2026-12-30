@@ -841,7 +841,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tutorialAddBody =>
-      'Appuyez sur le bouton + pour ouvrir le formulaire. Vous pouvez ensuite enregistrer la transaction manuellement, la dicter à la voix 🎤 ou photographier un reçu 📷 — l\'IA s\'occupe du reste.';
+      'Appuyez sur le bouton + pour ouvrir le formulaire. Vous pouvez ensuite enregistrer la transaction manuellement, la dicter à la voix 🎤 ou photographier un reçu 📷 — l\'application s\'occupe du reste.';
 
   @override
   String get tutorialVoiceStepTitle => '🎤 Ajouter par la voix';
@@ -1171,4 +1171,42 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get nothingScheduled => 'Rien de prévu';
+
+  @override
+  String get rateApp => 'Noter l\'application';
+
+  @override
+  String get rateAppSubtitle => 'Votre avis sur Google Play nous aide beaucoup';
+
+  @override
+  String get shareApp => 'Partager l\'application';
+
+  @override
+  String get shareAppSubject => 'ExpenseManager AI';
+
+  @override
+  String shareAppMessage(String url) {
+    return 'Je suis mes dépenses avec ExpenseManager AI : chaque dépense notée en quelques secondes, même à la voix ou avec une photo du ticket. Essayez-la : $url';
+  }
+
+  @override
+  String get sendFeedback => 'Envoyer un commentaire';
+
+  @override
+  String get sendFeedbackSubtitle =>
+      'Signalez un bug ou dites-nous ce que vous amélioreriez';
+
+  @override
+  String get feedbackEmailSubject => 'Commentaires sur ExpenseManager AI';
+
+  @override
+  String feedbackNoEmailApp(String email) {
+    return 'Aucune application de messagerie. Nous avons copié l\'adresse : $email';
+  }
+
+  @override
+  String get storeOpenError => 'Impossible d\'ouvrir Google Play';
+
+  @override
+  String get viewTutorial => 'Voir le tutoriel';
 }

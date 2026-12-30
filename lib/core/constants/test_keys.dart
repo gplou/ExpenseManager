@@ -54,4 +54,10 @@ class TestKeys {
 
   /// Enviar mensaje en el chat financiero.
   static const chatSendButton = ValueKey('chat-send');
+
+  // Ajustes → ayuda y comunidad
+  static const settingsRateApp = ValueKey('settings-rate-app');
+  static const settingsShareApp = ValueKey('settings-share-app');
+  static const settingsSendFeedback = ValueKey('settings-send-feedback');
+  static const settingsViewTutorial = ValueKey('settings-view-tutorial');
 }

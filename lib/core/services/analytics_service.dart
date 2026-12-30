@@ -38,6 +38,11 @@ class AnalyticsService {
   static const String backupImported = 'backup_imported';
   static const String recurringRemindersToggled = 'recurring_reminders_toggled';
 
+  static const String rateAppTapped = 'rate_app_tapped';
+  static const String shareAppTapped = 'share_app_tapped';
+  static const String feedbackTapped = 'feedback_tapped';
+  static const String reviewPromptRequested = 'review_prompt_requested';
+
   // ── Identity ───────────────────────────────────────────────────────────────
 
   /// Call after login. Sets `is_pro` as a live property so it is always

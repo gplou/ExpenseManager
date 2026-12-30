@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
@@ -7,7 +8,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:expense_manager/features/settings/app_settings_screen.dart';
 import 'package:expense_manager/features/subscription/subscription_provider.dart';
+import 'package:expense_manager/core/constants/test_keys.dart';
+import 'package:expense_manager/core/services/app_review_service.dart';
 import 'package:expense_manager/core/services/biometric_auth_service.dart';
+import 'package:expense_manager/features/tutorial/tutorial_notifier.dart';
 import 'package:expense_manager/core/services/notification_service.dart';
 import 'package:expense_manager/l10n/app_localizations.dart';
 
@@ -31,7 +35,8 @@ Widget _wrap({List<Override> overrides = const []}) {
 
 void main() {
   testWidgets('renders all top-level settings rows', (tester) async {
-    await tester.binding.setSurfaceSize(const Size(500, 1000));
+    // Alto suficiente para que el ListView construya todas las filas.
+    await tester.binding.setSurfaceSize(const Size(500, 1600));
     addTearDown(() => tester.binding.setSurfaceSize(null));
 
     await tester.pumpWidget(_wrap());
@@ -218,6 +223,116 @@ void main() {
         find.textContaining('Activa las notificaciones'),
         findsOneWidget,
       );
+    });
+  });
+
+  group('help & community rows', () {
+    late MockAppReviewService review;
+
+    setUp(() {
+      review = MockAppReviewService();
+    });
+
+    Future<void> pumpSettings(WidgetTester tester) async {
+      await tester.binding.setSurfaceSize(const Size(500, 1000));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await tester.pumpWidget(_wrap(overrides: [
+        appReviewServiceProvider.overrideWithValue(review),
+      ]));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('shows rate, share, feedback and tutorial on Android',
+        (tester) async {
+      await pumpSettings(tester);
+
+      for (final key in [
+        TestKeys.settingsRateApp,
+        TestKeys.settingsShareApp,
+        TestKeys.settingsSendFeedback,
+        TestKeys.settingsViewTutorial,
+      ]) {
+        await tester.ensureVisible(find.byKey(key));
+        expect(find.byKey(key), findsOneWidget);
+      }
+      expect(find.text('Valorar la app'), findsOneWidget);
+      expect(find.text('Compartir la app'), findsOneWidget);
+      expect(find.text('Enviar comentarios'), findsOneWidget);
+      expect(find.text('Ver tutorial'), findsOneWidget);
+    });
+
+    testWidgets('hides rate and share where there is no store listing (iOS)',
+        (tester) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      await pumpSettings(tester);
+
+      expect(find.byKey(TestKeys.settingsRateApp), findsNothing);
+      expect(find.byKey(TestKeys.settingsShareApp), findsNothing);
+      await tester.ensureVisible(find.byKey(TestKeys.settingsSendFeedback));
+      expect(find.byKey(TestKeys.settingsSendFeedback), findsOneWidget);
+      debugDefaultTargetPlatformOverride = null;
+    });
+
+    testWidgets('rate opens the store listing', (tester) async {
+      when(() => review.openStoreListing()).thenAnswer((_) async => true);
+      await pumpSettings(tester);
+
+      await tester.ensureVisible(find.byKey(TestKeys.settingsRateApp));
+      await tester.tap(find.byKey(TestKeys.settingsRateApp));
+      await tester.pumpAndSettle();
+
+      verify(() => review.openStoreListing()).called(1);
+      expect(find.text('No se pudo abrir Google Play'), findsNothing);
+    });
+
+    testWidgets('rate warns when the store cannot be opened', (tester) async {
+      when(() => review.openStoreListing()).thenAnswer((_) async => false);
+      await pumpSettings(tester);
+
+      await tester.ensureVisible(find.byKey(TestKeys.settingsRateApp));
+      await tester.tap(find.byKey(TestKeys.settingsRateApp));
+      await tester.pumpAndSettle();
+
+      expect(find.text('No se pudo abrir Google Play'), findsOneWidget);
+    });
+
+    testWidgets('view tutorial closes settings and starts the tour',
+        (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      await tester.binding.setSurfaceSize(const Size(500, 1000));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await tester.pumpWidget(ProviderScope(
+        overrides: [isProProvider.overrideWithValue(true)],
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: const Locale('es'),
+          home: Builder(
+            builder: (context) => Scaffold(
+              body: TextButton(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const AppSettingsScreen(),
+                  ),
+                ),
+                child: const Text('open'),
+              ),
+            ),
+          ),
+        ),
+      ));
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+
+      final container =
+          ProviderScope.containerOf(tester.element(find.text('Ver tutorial')));
+      await tester.ensureVisible(find.byKey(TestKeys.settingsViewTutorial));
+      await tester.tap(find.byKey(TestKeys.settingsViewTutorial));
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 400));
+
+      expect(find.byType(AppSettingsScreen), findsNothing);
+      expect(container.read(tutorialProvider).isActive, isTrue);
     });
   });
 }

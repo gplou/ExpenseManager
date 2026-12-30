@@ -1,10 +1,12 @@
 import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
+import 'package:in_app_review/in_app_review.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'package:expense_manager/core/services/app_review_service.dart';
 import 'package:expense_manager/core/services/biometric_auth_service.dart';
 import 'package:expense_manager/core/services/home_widget_gateway.dart';
 import 'package:expense_manager/core/services/notification_service.dart';
@@ -53,6 +55,10 @@ class MockImageInputGateway extends Mock implements ImageInputGateway {}
 class MockReceiptOcrGateway extends Mock implements ReceiptOcrGateway {}
 
 class MockBiometricAuthService extends Mock implements BiometricAuthService {}
+
+class MockInAppReview extends Mock implements InAppReview {}
+
+class MockAppReviewService extends Mock implements AppReviewService {}
 
 class MockNotificationService extends Mock implements NotificationService {}
 

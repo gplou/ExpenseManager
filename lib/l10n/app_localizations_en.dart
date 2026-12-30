@@ -833,7 +833,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tutorialAddBody =>
-      'Tap the + button to open the form. From there you can record the transaction manually, dictate it by voice 🎤, or photograph a receipt 📷 — the AI fills in the rest.';
+      'Tap the + button to open the form. From there you can record the transaction manually, dictate it by voice 🎤, or photograph a receipt 📷 — the app fills in the rest for you.';
 
   @override
   String get tutorialVoiceStepTitle => '🎤 Add by voice';
@@ -1162,4 +1162,42 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nothingScheduled => 'Nothing scheduled';
+
+  @override
+  String get rateApp => 'Rate the app';
+
+  @override
+  String get rateAppSubtitle => 'Your review on Google Play really helps us';
+
+  @override
+  String get shareApp => 'Share the app';
+
+  @override
+  String get shareAppSubject => 'ExpenseManager AI';
+
+  @override
+  String shareAppMessage(String url) {
+    return 'I track my spending with ExpenseManager AI: every expense logged in seconds, even by voice or from a photo of the receipt. Try it: $url';
+  }
+
+  @override
+  String get sendFeedback => 'Send feedback';
+
+  @override
+  String get sendFeedbackSubtitle =>
+      'Tell us about bugs or what you\'d improve';
+
+  @override
+  String get feedbackEmailSubject => 'ExpenseManager AI feedback';
+
+  @override
+  String feedbackNoEmailApp(String email) {
+    return 'No email app found. We copied our address: $email';
+  }
+
+  @override
+  String get storeOpenError => 'Couldn\'t open Google Play';
+
+  @override
+  String get viewTutorial => 'View tutorial';
 }

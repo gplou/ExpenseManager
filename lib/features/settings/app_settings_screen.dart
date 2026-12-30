@@ -6,9 +6,11 @@ import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:expense_manager/core/config/router.dart';
+import 'package:expense_manager/core/constants/test_keys.dart';
 import 'package:expense_manager/core/providers/app_lock_provider.dart';
 import 'package:expense_manager/core/providers/currency_provider.dart';
 import 'package:expense_manager/core/services/analytics_service.dart';
+import 'package:expense_manager/core/services/app_review_service.dart';
 import 'package:expense_manager/core/services/biometric_auth_service.dart';
 import 'package:expense_manager/core/widgets/ad_banner_footer.dart';
 import 'package:expense_manager/features/subscription/subscription_provider.dart';
@@ -16,7 +18,9 @@ import 'package:expense_manager/core/providers/locale_provider.dart';
 import 'package:expense_manager/core/providers/number_format_provider.dart';
 import 'package:expense_manager/core/providers/theme_provider.dart';
 import 'package:expense_manager/features/transactions/presentation/providers/recurring_reminders_provider.dart';
+import 'package:expense_manager/features/settings/support_actions.dart';
 import 'package:expense_manager/features/transactions/presentation/widgets/backup_flow.dart';
+import 'package:expense_manager/features/tutorial/tutorial_notifier.dart';
 import 'package:expense_manager/core/theme/app_spacing.dart';
 import 'package:expense_manager/core/utils/extensions.dart';
 import 'package:expense_manager/l10n/app_localizations.dart';
@@ -117,6 +121,43 @@ class AppSettingsScreen extends ConsumerWidget {
             onTap: () => runBackupImportFlow(context, ref),
           ),
           const Divider(),
+          if (AppLinks.hasStoreListing)
+            ListTile(
+              key: TestKeys.settingsRateApp,
+              leading: Icon(PhosphorIcons.star),
+              title: Text(l10n.rateApp),
+              subtitle: Text(l10n.rateAppSubtitle),
+              trailing: Icon(PhosphorIcons.arrowSquareOut, size: 18),
+              onTap: () => _rateApp(context, ref),
+            ),
+          if (AppLinks.hasStoreListing)
+            Builder(
+              // Builder: la hoja de compartir en tablet necesita el rect de
+              // esta fila como origen.
+              builder: (rowContext) => ListTile(
+                key: TestKeys.settingsShareApp,
+                leading: Icon(PhosphorIcons.shareNetwork),
+                title: Text(l10n.shareApp),
+                trailing: Icon(PhosphorIcons.caretRight, size: 18),
+                onTap: () => shareApp(rowContext),
+              ),
+            ),
+          ListTile(
+            key: TestKeys.settingsSendFeedback,
+            leading: Icon(PhosphorIcons.chatCircleText),
+            title: Text(l10n.sendFeedback),
+            subtitle: Text(l10n.sendFeedbackSubtitle),
+            trailing: Icon(PhosphorIcons.arrowSquareOut, size: 18),
+            onTap: () => sendFeedback(context),
+          ),
+          ListTile(
+            key: TestKeys.settingsViewTutorial,
+            leading: Icon(PhosphorIcons.question),
+            title: Text(l10n.viewTutorial),
+            trailing: Icon(PhosphorIcons.caretRight, size: 18),
+            onTap: () => _startTutorial(context, ref),
+          ),
+          const Divider(),
           ListTile(
             leading: Icon(PhosphorIcons.shieldCheck),
             title: Text(l10n.privacyPolicy),
@@ -147,6 +188,25 @@ class AppSettingsScreen extends ConsumerWidget {
         ],
       ),
     );
+  }
+
+  Future<void> _rateApp(BuildContext context, WidgetRef ref) async {
+    AnalyticsService.track(AnalyticsService.rateAppTapped);
+    final opened = await ref.read(appReviewServiceProvider).openStoreListing();
+    if (!opened && context.mounted) {
+      context.showSnackbar(
+        AppLocalizations.of(context).storeOpenError,
+        isError: true,
+      );
+    }
+  }
+
+  /// El tour vive en el dashboard (debajo de Ajustes): se cierra esta pantalla
+  /// y se arranca cuando ha terminado la transición, igual que desde el menú.
+  void _startTutorial(BuildContext context, WidgetRef ref) {
+    final tutorial = ref.read(tutorialProvider.notifier);
+    Navigator.of(context).pop();
+    Future<void>.delayed(const Duration(milliseconds: 350), tutorial.start);
   }
 
   Future<void> _toggleAppLock(

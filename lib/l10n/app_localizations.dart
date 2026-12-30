@@ -1635,7 +1635,7 @@ abstract class AppLocalizations {
   /// No description provided for @tutorialAddBody.
   ///
   /// In es, this message translates to:
-  /// **'Toca el botón + para abrir el formulario. Desde ahí puedes registrar la transacción manualmente, dictarla con voz 🎤 o fotografiar un recibo 📷 — la IA rellena el resto.'**
+  /// **'Toca el botón + para abrir el formulario. Desde ahí puedes registrar la transacción manualmente, dictarla con voz 🎤 o fotografiar un recibo 📷 — la app rellena el resto por ti.'**
   String get tutorialAddBody;
 
   /// No description provided for @tutorialVoiceStepTitle.
@@ -2213,6 +2213,72 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Nada programado'**
   String get nothingScheduled;
+
+  /// No description provided for @rateApp.
+  ///
+  /// In es, this message translates to:
+  /// **'Valorar la app'**
+  String get rateApp;
+
+  /// No description provided for @rateAppSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu opinión en Google Play nos ayuda mucho'**
+  String get rateAppSubtitle;
+
+  /// No description provided for @shareApp.
+  ///
+  /// In es, this message translates to:
+  /// **'Compartir la app'**
+  String get shareApp;
+
+  /// No description provided for @shareAppSubject.
+  ///
+  /// In es, this message translates to:
+  /// **'ExpenseManager AI'**
+  String get shareAppSubject;
+
+  /// No description provided for @shareAppMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Llevo mis gastos con ExpenseManager AI: apunto cada gasto en segundos, también con la voz o con una foto del ticket. Pruébala: {url}'**
+  String shareAppMessage(String url);
+
+  /// No description provided for @sendFeedback.
+  ///
+  /// In es, this message translates to:
+  /// **'Enviar comentarios'**
+  String get sendFeedback;
+
+  /// No description provided for @sendFeedbackSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuéntanos qué fallos ves o qué mejorarías'**
+  String get sendFeedbackSubtitle;
+
+  /// No description provided for @feedbackEmailSubject.
+  ///
+  /// In es, this message translates to:
+  /// **'Comentarios sobre ExpenseManager AI'**
+  String get feedbackEmailSubject;
+
+  /// No description provided for @feedbackNoEmailApp.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay ninguna app de correo. Hemos copiado la dirección: {email}'**
+  String feedbackNoEmailApp(String email);
+
+  /// No description provided for @storeOpenError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo abrir Google Play'**
+  String get storeOpenError;
+
+  /// No description provided for @viewTutorial.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver tutorial'**
+  String get viewTutorial;
 }
 
 class _AppLocalizationsDelegate

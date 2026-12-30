@@ -310,7 +310,7 @@
 
   "tutorialFinish": "Finish",
   "tutorialAddTitle": "Add transactions",
-  "tutorialAddBody": "Tap the + button to open the form. From there you can record the transaction manually, dictate it by voice 🎤, or photograph a receipt 📷 — the AI fills in the rest.",
+  "tutorialAddBody": "Tap the + button to open the form. From there you can record the transaction manually, dictate it by voice 🎤, or photograph a receipt 📷 — the app fills in the rest for you.",
   "tutorialVoiceStepTitle": "🎤 Add by voice",
   "tutorialVoiceStepBody": "Say the amount, category, subcategory and a description aloud. Mentioning the word \"category\" or \"subcategory\" before the name (e.g. \"category Food, subcategory restaurant\") helps the AI record the transaction correctly.",
   "tutorialManualStepTitle": "✏️ Add manually",
@@ -467,5 +467,22 @@
     "placeholders": { "amount": { "type": "String" } }
   },
   "nothingScheduled": "Nothing scheduled",
-  "@nothingScheduled": {}
+  "@nothingScheduled": {},
+  "rateApp": "Rate the app",
+  "rateAppSubtitle": "Your review on Google Play really helps us",
+  "shareApp": "Share the app",
+  "shareAppSubject": "ExpenseManager AI",
+  "shareAppMessage": "I track my spending with ExpenseManager AI: every expense logged in seconds, even by voice or from a photo of the receipt. Try it: {url}",
+  "@shareAppMessage": {
+    "placeholders": { "url": { "type": "String" } }
+  },
+  "sendFeedback": "Send feedback",
+  "sendFeedbackSubtitle": "Tell us about bugs or what you'd improve",
+  "feedbackEmailSubject": "ExpenseManager AI feedback",
+  "feedbackNoEmailApp": "No email app found. We copied our address: {email}",
+  "@feedbackNoEmailApp": {
+    "placeholders": { "email": { "type": "String" } }
+  },
+  "storeOpenError": "Couldn't open Google Play",
+  "viewTutorial": "View tutorial"
 }

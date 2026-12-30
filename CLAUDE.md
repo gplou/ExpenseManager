@@ -180,6 +180,10 @@ Las fuentes del icono viven en `assets/branding/` (SVG maestro + PNG; **no** se 
 
 `lib/features/tutorial/` contains an in-app tutorial overlay system (`TutorialOverlay`, `TutorialNotifier`, `TutorialStep`). Tutorial state is driven by `tutorial_notifier.dart` and keyed by `tutorial_keys.dart`.
 
+### Rate / Share / Feedback
+
+Settings has rate, share, send-feedback and view-tutorial rows. `AppReviewService` (`lib/core/services/app_review_service.dart`) wraps `in_app_review` (tests override `appReviewServiceProvider`) and holds `AppLinks` (Play Store URL, support email). Rate and share are Android-only (`AppLinks.hasStoreListing`) until the app is on the App Store. The automatic review prompt (`onTransactionCreated`, called from `AddTransactionScreen` after creating, not editing, a transaction) fires **once per install** after 5 new transactions and ≥3 days since the first one. Play policy: never ask "do you like the app?" before or around it (no review gating). Feedback goes through `mailto:` (`support_actions.dart`); falls back to copying the address.
+
 ### Code Generation Files
 
 `*.freezed.dart` and `*.g.dart` are generated — do not edit manually. Run `build_runner` after any changes to `@freezed` data classes or `@riverpod` annotated providers/notifiers.

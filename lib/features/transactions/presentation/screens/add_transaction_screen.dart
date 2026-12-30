@@ -15,6 +15,7 @@ import 'package:expense_manager/core/constants/test_keys.dart';
 import 'package:expense_manager/core/errors/failure_localizations.dart';
 import 'package:expense_manager/core/errors/failures.dart';
 import 'package:expense_manager/core/providers/currency_provider.dart';
+import 'package:expense_manager/core/services/app_review_service.dart';
 import 'package:expense_manager/core/services/image_input_gateway.dart';
 import 'package:expense_manager/core/services/sentry_service.dart';
 import 'package:expense_manager/core/theme/app_colors.dart';
@@ -501,6 +502,8 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen>
             currency: currentCurrency,
           );
       if (mounted) {
+        // Se lee antes del pop: tras cerrar la hoja `ref` ya no es usable.
+        final review = _isEditing ? null : ref.read(appReviewServiceProvider);
         HapticFeedback.heavyImpact().ignore();
         // Confirmación visual breve antes de cerrar: la tecla de guardar se
         // vuelve verde con un ✓. Se espera a una animación (no a un Timer)
@@ -510,6 +513,9 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen>
           await _successCtrl.forward();
         }
         if (mounted) Navigator.of(context).pop();
+        // Cuenta la transacción y, si toca, pide la valoración (una vez por
+        // instalación). Nunca lanza.
+        if (review != null) unawaited(review.onTransactionCreated());
       }
     } catch (e, st) {
       developer.log(
