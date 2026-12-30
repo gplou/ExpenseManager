@@ -14,7 +14,8 @@ fvm flutter run --dart-define-from-file=dart_defines.json
 **Build:**
 ```bash
 fvm flutter build apk --dart-define-from-file=dart_defines.json   # Android debug APK
-bash build_release.sh                                              # Android release AAB
+bash build_release.sh                                              # Android release AAB (Sentry: production)
+bash build_release.sh beta                                         # Closed-testing AAB (Sentry: staging)
 fvm flutter build ios --dart-define-from-file=dart_defines.json   # iOS
 ```
 

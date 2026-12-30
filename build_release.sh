@@ -7,11 +7,13 @@ if [ ! -f dart_defines.json ]; then
 fi
 
 # Build profile → Sentry environment.
-#   ./build_release.sh            → beta   (closed testing)  → SENTRY_ENVIRONMENT=staging
-#   ./build_release.sh production → prod   (public release)  → environment auto = production
-# Default is "beta" so a closed-testing build is never accidentally tagged as
-# production in Sentry. Pass "production" explicitly for the public release.
-PROFILE="${1:-beta}"
+#   ./build_release.sh        → prod  (public release)  → environment auto = production
+#   ./build_release.sh beta   → beta  (closed testing)  → SENTRY_ENVIRONMENT=staging
+# Default is "production" so a store build never hides its errors from alerts
+# filtered by production. The environment is baked into the AAB: promoting a
+# beta build to the production track in Play keeps it tagged as staging, so
+# rebuild without "beta" for the public release.
+PROFILE="${1:-production}"
 case "$PROFILE" in
   beta)
     SENTRY_ENV_DEFINE="--dart-define=SENTRY_ENVIRONMENT=staging"
